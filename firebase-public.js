@@ -96,6 +96,15 @@ function wireDownloadButtons(webConfigRef, data) {
   fileButtons.forEach((btn) => {
     if (btn.dataset.downloadFile === "latest" && validUrl) {
       btn.setAttribute("href", validUrl);
+      try {
+        const rawFile = validUrl.split("/").pop()?.split("?")[0] || "";
+        const decodedFile = decodeURIComponent(rawFile);
+        if (/\.apk$/i.test(decodedFile)) {
+          btn.setAttribute("download", decodedFile);
+        }
+      } catch {
+        // Keep existing download attribute if URL filename cannot be decoded
+      }
       btn.setAttribute("target", "_blank");
       btn.setAttribute("rel", "noopener noreferrer");
     }
