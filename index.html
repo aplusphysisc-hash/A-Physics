@@ -61,17 +61,6 @@
 </head>
 <body class="selection:bg-[#4FD1C5] selection:text-black min-h-screen flex flex-col">
 
-    <!-- ANNOUNCEMENT BANNER (Dynamic from Firestore) -->
-    <div id="announcement-banner" class="hidden bg-gradient-to-r from-[#0F1A36] via-[#162347] to-[#0F1A36] border-b border-[#4FD1C5]/30 text-xs sm:text-sm text-slate-100 px-4 py-2.5">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="shrink-0 text-[#4FD1C5] font-bold">📢</span>
-                <span id="announcement-text" class="truncate sm:whitespace-normal font-medium"></span>
-            </div>
-            <button id="announcement-close" type="button" aria-label="Đóng thông báo" class="shrink-0 text-slate-400 hover:text-white px-2 py-0.5 rounded-md transition text-base leading-none">&times;</button>
-        </div>
-    </div>
-
     <!-- NAVBAR -->
     <header class="sticky top-0 z-50 bg-[#070D1F]/85 backdrop-blur-md border-b border-[#2A3C6E]">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[64px] sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2">
@@ -409,14 +398,6 @@
                     🧪 Dùng thử Web (Demo)
                 </a>
             </div>
-            <!-- Dynamic Version & Changelog from Firestore -->
-            <div id="app-release-info" class="hidden mt-6 max-w-2xl mx-auto glass-card p-5 rounded-2xl text-left">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Thông tin phát hành mới nhất</span>
-                    <span id="app-version-badge" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#4FD1C5]/15 text-[#4FD1C5] border border-[#4FD1C5]/30"></span>
-                </div>
-                <p id="app-changelog-text" class="hidden text-xs text-slate-300 leading-relaxed whitespace-pre-line"></p>
-            </div>
         </div>
     </section>
 
@@ -479,6 +460,5 @@
             mvObserver.observe(mv);
         });
     </script>
-    <script type="module" src="firebase-public.js"></script>
 </body>
 </html>
